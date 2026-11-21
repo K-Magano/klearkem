@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -81,11 +82,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "KlearKem | Industrial Cleaning Solutions" },
+      {
+        name: "description",
+        content:
+          "South African cleaning chemicals and industrial housekeeping solutions for commercial, industrial, and mining environments.",
+      },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "KlearKem | Industrial Cleaning Solutions" },
+      {
+        property: "og:description",
+        content:
+          "South African cleaning chemicals and industrial housekeeping solutions for commercial, industrial, and mining environments.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -94,6 +103,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
@@ -123,8 +138,57 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="site-shell">
+        <a className="sr-only focus:not-sr-only" href="#main-content">
+          Skip to content
+        </a>
+        <header className="site-header">
+          <Link to="/" className="brand-lockup" aria-label="KlearKem home">
+            <span className="brand-mark" aria-hidden="true">K</span>
+            <span>
+              <span className="brand-name">KlearKem</span>
+              <span className="brand-tagline">CLEAN • CLEAR • CONFIDENT</span>
+            </span>
+          </Link>
+          <nav className="site-nav" aria-label="Main navigation">
+            <Link to="/solutions">Solutions</Link>
+            <Link to="/industries">Industries</Link>
+            <Link to="/about">Our story</Link>
+            <Link to="/solutions" className="nav-cta">
+              Explore range <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </nav>
+        </header>
+        <Outlet />
+        <footer className="site-footer">
+          <div className="page-container">
+            <div className="footer-main">
+              <div className="footer-brand">
+                <Link to="/" className="brand-lockup" aria-label="KlearKem home">
+                  <span className="brand-mark" aria-hidden="true">K</span>
+                  <span>
+                    <span className="brand-name">KlearKem</span>
+                    <span className="brand-tagline">CLEAN • CLEAR • CONFIDENT</span>
+                  </span>
+                </Link>
+                <p>
+                  Cleaning chemicals and industrial housekeeping support for safer,
+                  high-performing workplaces across South Africa.
+                </p>
+              </div>
+              <nav className="footer-nav" aria-label="Footer navigation">
+                <Link to="/solutions">Solutions</Link>
+                <Link to="/industries">Industries</Link>
+                <Link to="/about">Our story</Link>
+              </nav>
+            </div>
+            <div className="footer-bottom">
+              <span>© {new Date().getFullYear()} KlearKem</span>
+              <span>Clean means safe. Clear means compliant.</span>
+            </div>
+          </div>
+        </footer>
+      </div>
     </QueryClientProvider>
   );
 }
