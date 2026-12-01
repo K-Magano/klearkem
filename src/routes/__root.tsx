@@ -9,10 +9,11 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { Mail } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import klearkemLogo from "../assets/klearkem-logo.png.asset.json";
 
 function NotFoundComponent() {
   return (
@@ -110,7 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/klearkem-favicon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
@@ -144,19 +145,18 @@ function RootComponent() {
         </a>
         <header className="site-header">
           <Link to="/" className="brand-lockup" aria-label="KlearKem home">
-            <span className="brand-mark" aria-hidden="true">K</span>
-            <span>
-              <span className="brand-name">KlearKem</span>
-              <span className="brand-tagline">CLEAN • CLEAR • CONFIDENT</span>
-            </span>
+            <img className="brand-logo" src={klearkemLogo.url} alt="" />
           </Link>
           <nav className="site-nav" aria-label="Main navigation">
             <Link to="/solutions">Solutions</Link>
             <Link to="/industries">Industries</Link>
             <Link to="/about">Our story</Link>
-            <Link to="/solutions" className="nav-cta">
-              Explore range <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
+            <a
+              href="mailto:info@klearkem.co.za?subject=Quote%20enquiry%20for%20KlearKem"
+              className="nav-cta"
+            >
+              Request a quote <Mail size={16} aria-hidden="true" />
+            </a>
           </nav>
         </header>
         <Outlet />
@@ -165,11 +165,7 @@ function RootComponent() {
             <div className="footer-main">
               <div className="footer-brand">
                 <Link to="/" className="brand-lockup" aria-label="KlearKem home">
-                  <span className="brand-mark" aria-hidden="true">K</span>
-                  <span>
-                    <span className="brand-name">KlearKem</span>
-                    <span className="brand-tagline">CLEAN • CLEAR • CONFIDENT</span>
-                  </span>
+                  <img className="brand-logo" src={klearkemLogo.url} alt="" />
                 </Link>
                 <p>
                   Cleaning chemicals and industrial housekeeping support for safer,
@@ -181,6 +177,10 @@ function RootComponent() {
                 <Link to="/industries">Industries</Link>
                 <Link to="/about">Our story</Link>
               </nav>
+              <div className="footer-contact">
+                <span className="footer-contact-label">Contact</span>
+                <a href="mailto:info@klearkem.co.za">info@klearkem.co.za</a>
+              </div>
             </div>
             <div className="footer-bottom">
               <span>© {new Date().getFullYear()} KlearKem</span>

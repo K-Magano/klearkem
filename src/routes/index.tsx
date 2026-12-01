@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   Droplets,
   Factory,
+  Mail,
   Package,
   ShieldCheck,
   Sparkles,
@@ -105,9 +106,12 @@ function HomePage() {
               <Link to="/solutions" className="button button-primary">
                 Explore solutions <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
-              <Link to="/about" className="button button-secondary">
-                Get to know us <ArrowRight size={17} aria-hidden="true" />
-              </Link>
+              <a
+                href="mailto:info@klearkem.co.za?subject=Quote%20enquiry%20for%20KlearKem"
+                className="button button-secondary"
+              >
+                Request a quote <Mail size={17} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
