@@ -1,6 +1,6 @@
 # Klearkem
 
-Create a website for this company
+Cleaning chemicals and industrial housekeeping support for safer, high-performing workplaces across South Africa.
 
 This project was built with [Lovable](https://lovable.dev).
 
