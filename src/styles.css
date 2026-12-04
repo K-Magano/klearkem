@@ -672,7 +672,8 @@
 
 .split-band-copy p {
   margin: 1rem 0 0;
-  color: color-mix(in oklab, var(--primary-foreground) 78%, transparent);
+  color: var(--muted-foreground);
+  /* color: color-mix(in oklab, var(--primary-foreground) 78%, transparent); */
   line-height: 1.75;
 }
 
@@ -710,7 +711,8 @@
 .principle-list span {
   display: block;
   margin-top: 0.28rem;
-  color: color-mix(in oklab, var(--primary-foreground) 72%, transparent);
+   color: var(--muted-foreground);
+  /* color: color-mix(in oklab, var(--primary-foreground) 72%, transparent); */
   font-size: 0.87rem;
   line-height: 1.55;
 }

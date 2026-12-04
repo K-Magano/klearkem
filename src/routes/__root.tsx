@@ -145,18 +145,18 @@ function RootComponent() {
         </a>
         <header className="site-header">
           <Link to="/" className="brand-lockup" aria-label="KlearKem home">
-            <img className="brand-logo" src={klearkemLogo.url} alt="" />
+           <img className="brand-logo" src="/klearkem-logo.png" alt="KlearKem" />
           </Link>
           <nav className="site-nav" aria-label="Main navigation">
             <Link to="/solutions">Solutions</Link>
             <Link to="/industries">Industries</Link>
             <Link to="/about">Our story</Link>
-            <a
+            {/* <a
               href="mailto:info@klearkem.co.za?subject=Quote%20enquiry%20for%20KlearKem"
               className="nav-cta"
             >
               Request a quote <Mail size={16} aria-hidden="true" />
-            </a>
+            </a> */}
           </nav>
         </header>
         <Outlet />
@@ -165,7 +165,7 @@ function RootComponent() {
             <div className="footer-main">
               <div className="footer-brand">
                 <Link to="/" className="brand-lockup" aria-label="KlearKem home">
-                  <img className="brand-logo" src={klearkemLogo.url} alt="" />
+                 <img className="brand-logo" src="/klearkem-logo.png" alt="KlearKem" />
                 </Link>
                 <p>
                   Cleaning chemicals and industrial housekeeping support for safer,

@@ -106,12 +106,12 @@ function HomePage() {
               <Link to="/solutions" className="button button-primary">
                 Explore solutions <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
-              <a
+              {/* <a
                 href="mailto:info@klearkem.co.za?subject=Quote%20enquiry%20for%20KlearKem"
                 className="button button-secondary"
               >
                 Request a quote <Mail size={17} aria-hidden="true" />
-              </a>
+              </a> */}
             </div>
           </div>
         </div>
@@ -168,7 +168,7 @@ function HomePage() {
               with confidence.
             </p>
           </div>
-          <div className="category-grid">
+          <div className="category-grid wide">
             {featuredSolutions.map((item) => {
               const Icon = item.icon;
               return (
@@ -201,7 +201,7 @@ function HomePage() {
               at the centre of every order.
             </p>
           </div>
-          <div className="category-grid">
+          <div className="category-grid wide">
             {reasons.map((item) => {
               const Icon = item.icon;
               return (
