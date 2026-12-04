@@ -764,7 +764,8 @@
   color: var(--primary-foreground);
   padding: 0.3rem 0.4rem;
   border-radius: var(--radius-sm);
-  background: var(--background);
+    background: transparent;
+  /* background: var(--background); */
 }
 
 .footer-brand p {

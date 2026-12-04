@@ -165,7 +165,7 @@ function RootComponent() {
             <div className="footer-main">
               <div className="footer-brand">
                 <Link to="/" className="brand-lockup" aria-label="KlearKem home">
-                 <img className="brand-logo" src="/klearkem-logo.png" alt="KlearKem" />
+                 <img className="brand-logo" src="/Footer-logo.png" alt="KlearKem" />
                 </Link>
                 <p>
                   Cleaning chemicals and industrial housekeeping support for safer,
